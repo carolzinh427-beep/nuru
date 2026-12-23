@@ -2,7 +2,6 @@ import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useLanguage } from '../context/LanguageContext';
-import { IMAGES } from '../data/content';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -11,31 +10,12 @@ export function AboutSection() {
   const { t } = useLanguage();
   const prefersReducedMotion = useReducedMotion();
   const sectionRef = useRef(null);
-  const photosRef = useRef(null);
   const textRef = useRef(null);
 
   useEffect(() => {
     if (prefersReducedMotion) return;
 
     const ctx = gsap.context(() => {
-      if (photosRef.current) {
-        gsap.fromTo(
-          photosRef.current,
-          { y: 30, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.9,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: 'top 75%',
-              toggleActions: 'play none none reverse'
-            }
-          }
-        );
-      }
-
       if (textRef.current) {
         gsap.fromTo(
           textRef.current,
@@ -44,7 +24,6 @@ export function AboutSection() {
             y: 0,
             opacity: 1,
             duration: 0.9,
-            delay: 0.15,
             ease: 'power3.out',
             scrollTrigger: {
               trigger: sectionRef.current,
@@ -66,55 +45,22 @@ export function AboutSection() {
       className="py-20 sm:py-28 bg-dark-deep text-cream-text relative"
     >
       <div className="container-max">
-        {/* 2-Column Layout: Portrait on one side, text on the other */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          {/* Left Column: Sanctuary Portrait */}
-          <div
-            ref={photosRef}
-            className="lg:col-span-5 order-2 lg:order-1 px-2 sm:px-4 flex justify-center"
-          >
-            <div className="relative aspect-[4/5] w-full max-w-md overflow-hidden bg-dark-card border border-gold-main/30 shadow-[0_20px_50px_rgba(0,0,0,0.9),0_0_30px_rgba(194,142,66,0.12)] group rounded-2xl sm:rounded-3xl">
-              <img
-                src={IMAGES.therapistImage}
-                alt="Sensual Elegance in Central London"
-                className="w-full h-full object-cover object-center filter saturate-[1.02] contrast-[1.04] brightness-[0.96] transition-transform duration-700 ease-out group-hover:scale-105"
-                loading="lazy"
-              />
+        <div
+          ref={textRef}
+          className="max-w-3xl mx-auto flex flex-col justify-center text-center items-center px-4"
+        >
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif text-cream-text font-normal leading-tight mb-8">
+            {t.about.title}
+          </h2>
 
-              {/* Sensual Vignette Shading on borders */}
-              <div
-                className="absolute inset-0 pointer-events-none shadow-[inset_0_0_45px_12px_#0A0A0A,inset_0_0_90px_25px_rgba(10,10,10,0.7)]"
-                aria-hidden="true"
-              />
+          <p className="text-base sm:text-lg text-cream-text/90 font-light leading-relaxed mb-6 max-w-2xl">
+            {t.about.text}
+          </p>
 
-              {/* Bottom shadow lift */}
-              <div
-                className="absolute inset-x-0 bottom-0 h-24 pointer-events-none shadow-[inset_0_-60px_50px_-15px_#0A0A0A]"
-                aria-hidden="true"
-              />
-
-              <div className="absolute inset-0 border border-gold-main/20 pointer-events-none rounded-2xl sm:rounded-3xl" />
-            </div>
-          </div>
-
-          {/* Right Column: Text content */}
-          <div
-            ref={textRef}
-            className="lg:col-span-7 order-1 lg:order-2 flex flex-col justify-center text-center lg:text-left items-center lg:items-start"
-          >
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif text-cream-text font-normal leading-tight mb-8">
-              {t.about.title}
-            </h2>
-
-            <p className="text-base sm:text-lg text-cream-text/90 font-light leading-relaxed mb-6 max-w-xl">
-              {t.about.text}
+          <div className="border border-gold-main/30 rounded-2xl p-5 my-8 max-w-xl w-full bg-dark-card/40 backdrop-blur-sm">
+            <p className="text-sm sm:text-base text-gold-light/90 font-normal italic">
+              {t.about.note}
             </p>
-
-            <div className="border border-gold-main/30 rounded-2xl p-5 my-8 max-w-lg w-full bg-dark-card/40 backdrop-blur-sm">
-              <p className="text-sm sm:text-base text-gold-light/90 font-normal italic">
-                {t.about.note}
-              </p>
-            </div>
           </div>
         </div>
       </div>

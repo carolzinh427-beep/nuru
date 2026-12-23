@@ -1,8 +1,8 @@
 export const COMPANY = {
   name: "Nuru Massage London",
   websiteUrl: "https://nurumassagelondon.uk",
-  whatsappNumber: "447561576379",
-  whatsappDisplay: "+44 7561 576379",
+  whatsappNumber: "447451239253",
+  whatsappDisplay: "+44 7451 239253",
   mapsUrl: "https://maps.app.goo.gl/TpG78Kb4h8DY3kZLA",
   googleReviewUrl: "https://maps.app.goo.gl/TpG78Kb4h8DY3kZLA",
   instagramUrl: "https://instagram.com/nurumassagelondon",
